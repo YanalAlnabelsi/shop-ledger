@@ -103,47 +103,106 @@ dialog form{padding:20px}.dacts{display:flex;justify-content:flex-end;gap:8px;ma
 .tag{border:1px solid #ffd98a;box-shadow:0 2px 6px rgba(160,110,0,.10)}
 .kpi:nth-child(2){background:#e8f3ff;border-color:#cfe4ff}.kpi:nth-child(3){background:#e6f7ee;border-color:#c8ecd8}.kpi:nth-child(4){background:#fde9f4;border-color:#f8cde4}.kpi:nth-child(5){background:#f1eafe;border-color:#ded0fb}
 .top{background:linear-gradient(120deg,#a62a7f,#d94f6b)}
+.hello{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.lang{flex:none;font:500 15px Rubik,sans-serif;color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 16px;min-height:40px;cursor:pointer}
+[dir=rtl] .tag{border-radius:18px 8px 8px 18px;padding:16px 30px 14px 16px}[dir=rtl] .tag::before{left:auto;right:10px}
+[dir=rtl] .li .amt{text-align:left}
 </style></head><body>
-<header class="top"><div class="wrap hello"><h1 id="hi"></h1><p id="today"></p></div><nav class="tabs wrap" id="tabs"><button data-t="stock" class="on"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Stock</button><button data-t="sell"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>Sell</button><button data-t="ladies"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 010 6.8M18 14.8c1.8.8 3 2.6 3.5 5.2"/></svg>Ladies</button><button data-t="settings"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="7" cy="18" r="2" fill="currentColor"/></svg>Settings</button></nav></header>
+<header class="top"><div class="wrap hello"><div><h1 id="hi"></h1><p id="today"></p></div><button id="langBtn" class="lang" type="button"></button></div><nav class="tabs wrap" id="tabs"><button data-t="stock" class="on"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span data-i>Stock</span></button><button data-t="sell"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><span data-i>Sell</span></button><button data-t="ladies"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 010 6.8M18 14.8c1.8.8 3 2.6 3.5 5.2"/></svg><span data-i>Ladies</span></button><button data-t="settings"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="7" cy="18" r="2" fill="currentColor"/></svg><span data-i>Settings</span></button></nav></header>
 <main class="wrap">
 <div id="status" class="note" hidden></div>
 <section id="v-stock">
   <div class="kpis" id="kpis"></div>
-  <div class="bar"><input id="q" type="search" placeholder="Search item, lady or tag #" aria-label="Search"><select id="fl" aria-label="Filter by lady"></select><label class="chk"><input type="checkbox" id="showOut"> Show sold out</label><button class="btn pri" id="newItem" type="button">+ New item</button></div>
+  <div class="bar"><input id="q" type="search" data-ph data-al placeholder="Search item, lady or tag #" aria-label="Search"><select id="fl" data-al aria-label="Filter by lady"></select><label class="chk"><input type="checkbox" id="showOut"> <span data-i>Show sold out</span></label><button class="btn pri" id="newItem" type="button" data-i>+ New item</button></div>
   <div id="stockList" class="tags"></div>
 </section>
 <section id="v-sell" hidden>
   <form id="sellForm" class="panel">
-    <h2>Register a sale</h2>
-    <label>Find item<input id="sItemQ" type="search" placeholder="Type a name, lady or tag #"></label>
-    <div id="sItem" class="picks" role="radiogroup" aria-label="Item"></div>
-    <div class="row2"><div><label for="sQty" style="margin:0">Quantity</label><div class="qty"><button type="button" class="btn" data-step="-1" aria-label="One less">−</button><input id="sQty" type="number" min="1" step="1" value="1" inputmode="numeric"><button type="button" class="btn" data-step="1" aria-label="One more">+</button></div></div><label>Date<input id="sDate" type="date"></label></div>
+    <h2 data-i>Register a sale</h2>
+    <label><span data-i>Find item</span><input id="sItemQ" type="search" data-ph placeholder="Type a name, lady or tag #"></label>
+    <div id="sItem" class="picks" role="radiogroup" data-al aria-label="Item"></div>
+    <div class="row2"><div><label for="sQty" style="margin:0" data-i>Quantity</label><div class="qty"><button type="button" class="btn" data-step="-1" data-al aria-label="One less">−</button><input id="sQty" type="number" min="1" step="1" value="1" inputmode="numeric"><button type="button" class="btn" data-step="1" data-al aria-label="One more">+</button></div></div><label><span data-i>Date</span><input id="sDate" type="date"></label></div>
     <div id="sPreview" class="split"></div>
-    <button class="btn pri big" type="submit">Mark as sold</button>
+    <button class="btn pri big" type="submit" data-i>Mark as sold</button>
   </form>
-  <h2>Recent sales</h2><div id="salesList"></div>
+  <h2 data-i>Recent sales</h2><div id="salesList"></div>
 </section>
 <section id="v-ladies" hidden>
-  <div class="bar"><input id="lq" type="search" placeholder="Search ladies" aria-label="Search ladies"><button class="btn pri" id="newLady" type="button">+ Add lady</button></div>
+  <div class="bar"><input id="lq" type="search" data-ph data-al placeholder="Search ladies" aria-label="Search ladies"><button class="btn pri" id="newLady" type="button" data-i>+ Add lady</button></div>
   <div id="ladyList"></div>
 </section>
 <section id="v-settings" hidden>
-  <form id="setForm" class="panel"><h2>Settings</h2><div class="row2"><label>Shop cut (%)<input id="stRate" type="number" min="0" max="100" step="0.5"></label><label>Currency label<input id="stCur" placeholder="e.g. SAR"></label></div>
-  <p class="muted">The shop cut is taken out of the price the lady sets. Each sale keeps the cut it was made with, so changing this only affects new sales.</p><button class="btn pri" type="submit">Save settings</button></form>
-  <div class="panel" id="backup"><h2>Backup</h2>
-  <p class="muted">Your data is saved only on this device. Make a full backup regularly and keep the file somewhere safe (Drive, email, WhatsApp to yourself). If the phone is lost or reset, restore from it.</p>
+  <form id="setForm" class="panel"><h2 data-i>Settings</h2><div class="row2"><label><span data-i>Shop cut (%)</span><input id="stRate" type="number" min="0" max="100" step="0.5"></label><label><span data-i>Currency label</span><input id="stCur" data-ph placeholder="e.g. SAR"></label></div>
+  <p class="muted" data-i>The shop cut is taken out of the price the lady sets. Each sale keeps the cut it was made with, so changing this only affects new sales.</p><button class="btn pri" type="submit" data-i>Save settings</button></form>
+  <div class="panel" id="backup"><h2 data-i>Backup</h2>
+  <p class="muted" data-i>Your data is saved only on this device. Make a full backup regularly and keep the file somewhere safe (Drive, email, WhatsApp to yourself). If the phone is lost or reset, restore from it.</p>
   <p id="lastBackup" style="font-weight:500;margin:8px 0 12px"></p>
-  <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn pri" type="button" id="fullBackup">Download full backup</button><button class="btn" type="button" id="restoreBtn">Restore from backup…</button><input type="file" id="restoreFile" accept=".json,application/json" hidden></div>
-  <h2 style="margin-top:22px;font-size:17px">Export for Excel</h2><p class="muted">CSV files that open in Excel or Google Sheets. These can’t be restored.</p>
-  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><button class="btn" type="button" data-csv="ladies">Ladies</button><button class="btn" type="button" data-csv="items">Items</button><button class="btn" type="button" data-csv="sales">Sales</button><button class="btn" type="button" data-csv="payouts">Payouts</button></div></div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn pri" type="button" id="fullBackup" data-i>Download full backup</button><button class="btn" type="button" id="restoreBtn" data-i>Restore from backup…</button><input type="file" id="restoreFile" accept=".json,application/json" hidden></div>
+  <h2 style="margin-top:22px;font-size:17px" data-i>Export for Excel</h2><p class="muted" data-i>CSV files that open in Excel or Google Sheets. These can’t be restored.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><button class="btn" type="button" data-csv="ladies" data-i>Ladies</button><button class="btn" type="button" data-csv="items" data-i>Items</button><button class="btn" type="button" data-csv="sales" data-i>Sales</button><button class="btn" type="button" data-csv="payouts" data-i>Payouts</button></div></div>
 </section>
 </main>
-<dialog id="dlg"><form id="dlgForm"><h2 id="dlgT"></h2><div id="dlgB"></div><div class="dacts"><button type="button" class="btn" id="dlgCancel">Cancel</button><button type="submit" class="btn pri" id="dlgOk">Save</button></div></form></dialog>
+<dialog id="dlg"><form id="dlgForm"><h2 id="dlgT"></h2><div id="dlgB"></div><div class="dacts"><button type="button" class="btn" id="dlgCancel" data-i>Cancel</button><button type="submit" class="btn pri" id="dlgOk">Save</button></div></form></dialog>
 <div id="toast" role="status"></div>
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AR={
+'Stock':'المخزون','Sell':'بيع','Ladies':'السيدات','Settings':'الإعدادات',
+'Good morning':'صباح الخير','Good afternoon':'طاب يومك','Good evening':'مساء الخير',
+'Search item, lady or tag #':'ابحث عن منتج أو سيدة أو رقم البطاقة','Search':'بحث','Filter by lady':'تصفية حسب السيدة',
+'Show sold out':'إظهار المنتهي','+ New item':'+ منتج جديد','Register a sale':'تسجيل بيع','Find item':'ابحث عن المنتج',
+'Type a name, lady or tag #':'اكتب اسمًا أو سيدة أو رقم البطاقة','Item':'المنتج','Quantity':'الكمية','One less':'واحد أقل','One more':'واحد أكثر',
+'Date':'التاريخ','Mark as sold':'تسجيل البيع','Recent sales':'آخر المبيعات','Search ladies':'ابحث عن سيدة','+ Add lady':'+ إضافة سيدة',
+'Shop cut (%)':'نسبة المحل (%)','Currency label':'العملة','e.g. SAR':'مثلًا: ر.س',
+'The shop cut is taken out of the price the lady sets. Each sale keeps the cut it was made with, so changing this only affects new sales.':'تُخصم نسبة المحل من السعر الذي تحدده السيدة. كل عملية بيع تحتفظ بالنسبة التي سُجّلت بها، لذلك أي تغيير هنا يؤثر على المبيعات الجديدة فقط.',
+'Save settings':'حفظ الإعدادات','Backup':'النسخ الاحتياطي',
+'Your data is saved only on this device. Make a full backup regularly and keep the file somewhere safe (Drive, email, WhatsApp to yourself). If the phone is lost or reset, restore from it.':'بياناتك محفوظة على هذا الجهاز فقط. خذي نسخة احتياطية كاملة بانتظام واحفظي الملف في مكان آمن (Drive أو البريد أو واتساب لنفسك). إذا ضاع الجوال أو أُعيد ضبطه، استرجعي البيانات منها.',
+'Download full backup':'تنزيل نسخة احتياطية كاملة','Restore from backup…':'استرجاع من نسخة احتياطية…','Export for Excel':'تصدير إلى Excel',
+'CSV files that open in Excel or Google Sheets. These can’t be restored.':'ملفات CSV تُفتح في Excel أو Google Sheets. لا يمكن الاسترجاع منها.',
+'Items':'المنتجات','Sales':'المبيعات','Payouts':'المدفوعات','Cancel':'إلغاء','Save':'حفظ',
+'Pieces in shop':'القطع في المحل','Stock value':'قيمة المخزون','Total sales':'إجمالي المبيعات','Shop earnings':'أرباح المحل','Owed to ladies':'المستحق للسيدات',
+'All ladies':'كل السيدات','{0} of {1} left':'متبقي {0} من {1}','Sold out':'نفدت','No items match.':'لا توجد منتجات مطابقة.',
+'No items yet. Tap “+ New item” when a lady brings something in.':'لا توجد منتجات بعد. اضغطي «+ منتج جديد» عندما تُحضر سيدة شيئًا.',
+'Start by adding a lady on the Ladies tab, then add her items here.':'ابدئي بإضافة سيدة من تبويب السيدات، ثم أضيفي منتجاتها هنا.',
+'Edit':'تعديل','{0} left':'متبقي {0}','Nothing in stock to sell.':'لا يوجد شيء في المخزون للبيع.','shop {0}':'المحل {0}',
+'Undo sale':'تراجع عن البيع','Undo':'تراجع','No sales yet.':'لا توجد مبيعات بعد.','Pick an item above.':'اختاري منتجًا من الأعلى.',
+'Total':'الإجمالي','Shop ({0}%)':'المحل ({0}%)','Only {0} left of this item.':'متبقي {0} فقط من هذا المنتج.',
+'{0} pieces in shop · {1} sold':'{0} قطعة في المحل · {1} مُباعة','Earned':'أرباحها','Paid to her':'المدفوع لها','Owed now':'المستحق الآن',
+'Pay out':'دفع','+ Item':'+ منتج','Remove':'حذف','Her items and payments':'منتجاتها ومدفوعاتها','Payments':'المدفوعات',
+'{0} in shop · {1} sold':'{0} في المحل · {1} مُباعة',' · {0} returned':' · {0} مُسترجعة','No items yet.':'لا توجد منتجات بعد.','No payments yet.':'لا توجد مدفوعات بعد.','Cash':'نقدًا',
+'No ladies match.':'لا توجد سيدات مطابقة.','No ladies yet. Tap “+ Add lady” to add the first one.':'لا توجد سيدات بعد. اضغطي «+ إضافة سيدة» لإضافة أول سيدة.','(no lady)':'(بدون سيدة)',
+'Couldn’t save on this device. Storage may be full or blocked.':'تعذّر الحفظ على هذا الجهاز. قد تكون المساحة ممتلئة أو محجوبة.',
+'Add a lady first':'أضيفي سيدة أولًا','Edit item #{0}':'تعديل المنتج #{0}','New item':'منتج جديد','Lady':'السيدة','e.g. Crochet keychain':'مثلًا: ميدالية كروشيه',
+'Price each':'سعر القطعة','Quantity brought in':'الكمية المستلمة','Pieces taken back by her':'القطع التي استرجعتها','{0} sold so far.':'بيع {0} حتى الآن.',
+'Delete item':'حذف المنتج','The price already includes the shop cut.':'السعر يشمل نسبة المحل.','Add item':'إضافة المنتج',
+'Fill in the item and quantity':'أدخلي اسم المنتج والكمية','Quantity can’t be less than sold plus taken back':'لا يمكن أن تقل الكمية عن المُباع والمُسترجع',
+'This item has sales, so its lady can’t change':'لهذا المنتج مبيعات، لذلك لا يمكن تغيير السيدة','Added as tag #{0}. Write it on the item.':'أُضيف برقم بطاقة #{0}. اكتبيه على المنتج.',
+'Delete item?':'حذف المنتج؟','Delete #{0} {1}? This can’t be undone.':'حذف #{0} {1}؟ لا يمكن التراجع عن ذلك.','Delete':'حذف',
+'Undo this sale?':'التراجع عن هذا البيع؟','{0} × {1} for {2} goes back into stock.':'{0} × {1} بمبلغ {2} سيعود إلى المخزون.','Sale undone':'تم التراجع عن البيع',
+'Pay {0}':'الدفع لـ {0}','Owed now:':'المستحق الآن:','Amount paid':'المبلغ المدفوع','Note':'ملاحظة','e.g. Cash, collected in person':'مثلًا: نقدًا، استلمته بنفسها',
+'Record payment':'تسجيل الدفعة','Enter an amount':'أدخلي المبلغ','Paid {0} to {1}':'تم دفع {0} لـ {1}','Undo payment?':'التراجع عن الدفعة؟',
+'Remove the payment of {0} on {1}?':'حذف دفعة {0} بتاريخ {1}؟','Edit lady':'تعديل بيانات السيدة','Name':'الاسم','Phone':'الجوال','Phone (optional)':'الجوال (اختياري)',
+'Remove lady?':'حذف السيدة؟','Remove {0} from the list?':'حذف {0} من القائمة؟','Pick an item first':'اختاري منتجًا أولًا','Quantity must be at least 1':'يجب أن تكون الكمية 1 على الأقل',
+'Only {0} left':'متبقي {0} فقط','Sold: {0}':'تم البيع: {0}','Add a lady':'إضافة سيدة','Add lady':'إضافة','{0} is already on the list':'{0} موجودة في القائمة','Added {0}':'تمت إضافة {0}',
+'Shop cut must be 0–100':'يجب أن تكون النسبة بين 0 و100','Settings saved':'تم حفظ الإعدادات','Last full backup: {0}':'آخر نسخة احتياطية كاملة: {0}',
+'No full backup made yet on this device.':'لم تُؤخذ نسخة احتياطية كاملة على هذا الجهاز بعد.','That file isn’t a shop backup':'هذا الملف ليس نسخة احتياطية للمحل',
+'Restore this backup?':'استرجاع هذه النسخة؟','It has {0} ladies, {1} items, {2} sales and {3} payouts. Everything currently on this device will be replaced.':'تحتوي على {0} سيدة و{1} منتج و{2} عملية بيع و{3} دفعة. سيتم استبدال كل البيانات الحالية على هذا الجهاز.',
+'Replace and restore':'استبدال واسترجاع','Backup restored':'تم الاسترجاع',
+'This browser isn’t keeping data (private browsing?). Anything you enter will be lost.':'هذا المتصفح لا يحفظ البيانات (تصفح خاص؟). أي شيء تدخلينه سيضيع.',
+'Tag':'رقم البطاقة','Pieces sold':'القطع المباعة','Her earnings':'أرباحها','Qty brought in':'الكمية المستلمة','Sold':'المباع','Returned':'المسترجع','Left':'المتبقي','Date in':'تاريخ الاستلام','Qty':'الكمية','Shop %':'نسبة المحل','Shop cut':'حصة المحل','Lady share':'حصة السيدة','Amount':'المبلغ'
+};
+let lang='en';try{lang=localStorage.getItem('shopLedger.lang')||(/^ar/i.test(navigator.language)?'ar':'en')}catch{}
+const T=(k,...a)=>(lang==='ar'&&AR[k]||k).replace(/\{(\d)\}/g,(_,i)=>a[i]);
+const loc=()=>lang==='ar'?'ar-u-nu-latn':'en-GB';
+function applyLang(){
+  const h=document.documentElement;h.lang=lang;h.dir=lang==='ar'?'rtl':'ltr';
+  for(const e of document.querySelectorAll('[data-i]')){if(!e.dataset.i)e.dataset.i=e.textContent;e.textContent=T(e.dataset.i)}
+  for(const e of document.querySelectorAll('[data-ph]')){if(!e.dataset.ph)e.dataset.ph=e.placeholder;e.placeholder=T(e.dataset.ph)}
+  for(const e of document.querySelectorAll('[data-al]')){if(!e.dataset.al)e.dataset.al=e.getAttribute('aria-label');e.setAttribute('aria-label',T(e.dataset.al))}
+  $('#langBtn').textContent=lang==='ar'?'English':'عربي';
+}
 const S={ladies:[],items:[],sales:[],payouts:[],settings:{rate:15,currency:''}};
 let L={},tab='stock',selId='';
 const openLadies=new Set();
@@ -151,14 +210,14 @@ const today=()=>new Date().toLocaleDateString('en-CA');
 const num=v=>{const n=Number(v);return isFinite(n)?n:0};
 const r2=n=>Math.round(n*100)/100;
 const money=n=>{const s=num(n).toLocaleString('en-US',{maximumFractionDigits:2});const c=S.settings.currency;return c?s+' '+c:s};
-const fmtDate=d=>{try{return new Date(d+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}catch{return d}};
+const fmtDate=d=>{try{return new Date(d+'T00:00').toLocaleDateString(loc(),{day:'numeric',month:'short',year:'numeric'})}catch{return d}};
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2800)}
 function status(m){const s=$('#status');s.hidden=!m;s.textContent=m||''}
 
 function calc(){
   const sold={};for(const s of S.sales)sold[s.itemId]=(sold[s.itemId]||0)+num(s.qty);
   const byId={};for(const l of S.ladies)byId[l.id]=l;
-  for(const it of S.items){it._sold=sold[it.id]||0;it._left=Math.max(0,num(it.qty)-it._sold-num(it.returned));it._lady=byId[it.ladyId]?.name||'(no lady)'}
+  for(const it of S.items){it._sold=sold[it.id]||0;it._left=Math.max(0,num(it.qty)-it._sold-num(it.returned));it._lady=byId[it.ladyId]?.name||T('(no lady)')}
   L={};for(const l of S.ladies)L[l.id]={inShop:0,stockVal:0,items:0,soldPcs:0,sales:0,share:0,paid:0};
   for(const it of S.items){const x=L[it.ladyId];if(x){x.items++;x.inShop+=it._left;x.stockVal+=it._left*num(it.price)}}
   for(const s of S.sales){const x=L[s.ladyId];if(x){x.soldPcs+=num(s.qty);x.sales+=num(s.total);x.share+=num(s.ladyShare)}}
@@ -170,49 +229,49 @@ function renderStock(){
   const pcs=S.items.reduce((a,i)=>a+i._left,0),val=S.items.reduce((a,i)=>a+i._left*num(i.price),0);
   const sales=S.sales.reduce((a,s)=>a+num(s.total),0),cut=S.sales.reduce((a,s)=>a+num(s.shopCut),0);
   const owed=S.sales.reduce((a,s)=>a+num(s.ladyShare),0)-S.payouts.reduce((a,p)=>a+num(p.amount),0);
-  $('#kpis').innerHTML=[['Pieces in shop',pcs,1],['Stock value',money(val)],['Total sales',money(sales)],['Shop earnings',money(cut)],['Owed to ladies',money(r2(owed))]]
+  $('#kpis').innerHTML=[[T('Pieces in shop'),pcs,1],[T('Stock value'),money(val)],[T('Total sales'),money(sales)],[T('Shop earnings'),money(cut)],[T('Owed to ladies'),money(r2(owed))]]
     .map(([k,v,h])=>`<div class="kpi${h?' hi':''}"><span>${k}</span><b>${esc(v)}</b></div>`).join('');
   const fl=$('#fl'),cur=fl.value;
-  fl.innerHTML='<option value="">All ladies</option>'+S.ladies.map(l=>`<option value="${esc(l.id)}">${esc(l.name)}</option>`).join('');
+  fl.innerHTML='<option value="">'+T('All ladies')+'</option>'+S.ladies.map(l=>`<option value="${esc(l.id)}">${esc(l.name)}</option>`).join('');
   fl.value=S.ladies.some(l=>l.id===cur)?cur:'';
   const q=$('#q').value.trim().toLowerCase(),out=$('#showOut').checked;
   const list=S.items.filter(i=>(out||i._left>0)&&(!fl.value||i.ladyId===fl.value)&&(!q||(i.name+' '+i._lady+' #'+i.tag).toLowerCase().includes(q))).sort((a,b)=>num(b.tag)-num(a.tag));
-  $('#stockList').innerHTML=list.length?list.map(i=>`<article class="tag"><div class="top2"><span class="tn">#${esc(i.tag)}</span><span class="left${i._left?'':' out'}">${i._left?`${i._left} of ${esc(num(i.qty)-num(i.returned))} left`:'Sold out'}</span></div><h3>${esc(i.name)}</h3><p class="by">${esc(i._lady)}</p><div class="foot"><div class="pr">${esc(money(i.price))}</div><button class="btn pri" data-sell="${esc(i.id)}" ${i._left?'':'disabled'}>Sell</button><button class="btn" data-edit="${esc(i.id)}">Edit</button></div></article>`).join('')
-    :`<div class="empty" style="grid-column:1/-1">${S.items.length?'No items match.':S.ladies.length?'No items yet. Tap “+ New item” when a lady brings something in.':'Start by adding a lady on the Ladies tab, then add her items here.'}</div>`;
+  $('#stockList').innerHTML=list.length?list.map(i=>`<article class="tag"><div class="top2"><span class="tn">#${esc(i.tag)}</span><span class="left${i._left?'':' out'}">${i._left?T('{0} of {1} left',i._left,esc(num(i.qty)-num(i.returned))):T('Sold out')}</span></div><h3>${esc(i.name)}</h3><p class="by">${esc(i._lady)}</p><div class="foot"><div class="pr">${esc(money(i.price))}</div><button class="btn pri" data-sell="${esc(i.id)}" ${i._left?'':'disabled'}>${T('Sell')}</button><button class="btn" data-edit="${esc(i.id)}">${T('Edit')}</button></div></article>`).join('')
+    :`<div class="empty" style="grid-column:1/-1">${T(S.items.length?'No items match.':S.ladies.length?'No items yet. Tap “+ New item” when a lady brings something in.':'Start by adding a lady on the Ladies tab, then add her items here.')}</div>`;
 }
 
 function renderSell(){
   const q=$('#sItemQ').value.trim().toLowerCase();
   const list=S.items.filter(i=>i._left>0&&(!q||(i.name+' '+i._lady+' #'+i.tag).toLowerCase().includes(q))).sort((a,b)=>num(b.tag)-num(a.tag));
   if(!list.some(i=>i.id===selId))selId=list.length===1?list[0].id:'';
-  $('#sItem').innerHTML=list.length?list.map(i=>`<label class="pick"><input type="radio" name="sItem" value="${esc(i.id)}" ${i.id===selId?'checked':''}><span class="grow"><b>#${esc(i.tag)} ${esc(i.name)}</b><small>${esc(i._lady)} · ${i._left} left</small></span><b class="p">${esc(money(i.price))}</b></label>`).join('')
-    :`<p class="muted" style="padding:12px">${q?'No items match.':'Nothing in stock to sell.'}</p>`;
+  $('#sItem').innerHTML=list.length?list.map(i=>`<label class="pick"><input type="radio" name="sItem" value="${esc(i.id)}" ${i.id===selId?'checked':''}><span class="grow"><b>#${esc(i.tag)} ${esc(i.name)}</b><small>${esc(i._lady)} · ${T('{0} left',i._left)}</small></span><b class="p">${esc(money(i.price))}</b></label>`).join('')
+    :`<p class="muted" style="padding:12px">${T(q?'No items match.':'Nothing in stock to sell.')}</p>`;
   preview();
   const rec=[...S.sales].sort((a,b)=>num(b.created)-num(a.created)).slice(0,40);
-  $('#salesList').innerHTML=rec.length?`<div class="list">${rec.map(s=>`<div class="li"><div class="grow"><b>${esc(s.itemName)}</b>${num(s.qty)>1?' × '+esc(s.qty):''}<small>${esc(s.ladyName)} · #${esc(s.tag)} · ${esc(fmtDate(s.date))}</small></div><div class="amt"><b>${esc(money(s.total))}</b><small>shop ${esc(money(s.shopCut))}</small></div><button class="btn ghost" data-undo="${esc(s.id)}" aria-label="Undo sale">Undo</button></div>`).join('')}</div>`:'<div class="empty">No sales yet.</div>';
+  $('#salesList').innerHTML=rec.length?`<div class="list">${rec.map(s=>`<div class="li"><div class="grow"><b>${esc(s.itemName)}</b>${num(s.qty)>1?' × '+esc(s.qty):''}<small>${esc(s.ladyName)} · #${esc(s.tag)} · ${esc(fmtDate(s.date))}</small></div><div class="amt"><b>${esc(money(s.total))}</b><small>${T('shop {0}',esc(money(s.shopCut)))}</small></div><button class="btn ghost" data-undo="${esc(s.id)}" aria-label="${T('Undo sale')}">${T('Undo')}</button></div>`).join('')}</div>`:`<div class="empty">${T('No sales yet.')}</div>`;
 }
 function preview(){
   const it=S.items.find(x=>x.id===selId),q=Math.max(0,Math.round(num($('#sQty').value)));
-  if(!it){$('#sPreview').innerHTML='<p class="muted" style="grid-column:1/-1">Pick an item above.</p>';return}
+  if(!it){$('#sPreview').innerHTML=`<p class="muted" style="grid-column:1/-1">${T('Pick an item above.')}</p>`;return}
   const t=r2(q*num(it.price)),c=r2(t*num(S.settings.rate)/100);
-  $('#sPreview').innerHTML=`<div><span>Total</span><b>${esc(money(t))}</b></div><div><span>Shop (${esc(S.settings.rate)}%)</span><b>${esc(money(c))}</b></div><div><span>${esc(it._lady)}</span><b>${esc(money(r2(t-c)))}</b></div>${q>it._left?`<p class="warn">Only ${it._left} left of this item.</p>`:''}`;
+  $('#sPreview').innerHTML=`<div><span>${T('Total')}</span><b>${esc(money(t))}</b></div><div><span>${T('Shop ({0}%)',esc(S.settings.rate))}</span><b>${esc(money(c))}</b></div><div><span>${esc(it._lady)}</span><b>${esc(money(r2(t-c)))}</b></div>${q>it._left?`<p class="warn">${T('Only {0} left of this item.',it._left)}</p>`:''}`;
 }
 
 function renderLadies(){
   const lq=$('#lq').value.trim().toLowerCase();
   const ls=S.ladies.filter(l=>!lq||(l.name+' '+(l.phone||'')).toLowerCase().includes(lq)).sort((a,b)=>(L[b.id]?.owed||0)-(L[a.id]?.owed||0)||String(a.name).localeCompare(b.name));
   $('#ladyList').innerHTML=ls.length?ls.map(l=>{const x=L[l.id],its=S.items.filter(i=>i.ladyId===l.id).sort((a,b)=>num(b.tag)-num(a.tag)),pays=S.payouts.filter(p=>p.ladyId===l.id).sort((a,b)=>num(b.created)-num(a.created));
-    return `<article class="lady"><div class="lh"><div><h3>${esc(l.name)}</h3>${l.phone?`<p class="muted">${esc(l.phone)}</p>`:''}</div><p class="muted">${x.inShop} pieces in shop · ${x.soldPcs} sold</p></div>
-    <div class="money"><div><span>Earned</span><b>${esc(money(x.share))}</b></div><div><span>Paid to her</span><b>${esc(money(x.paid))}</b></div><div class="due${x.owed>0?'':' zero'}"><span>Owed now</span><b>${esc(money(x.owed))}</b></div></div>
-    <div class="acts"><button class="btn pri" data-pay="${esc(l.id)}" ${x.owed>0?'':'disabled'}>Pay out</button><button class="btn" data-additem="${esc(l.id)}">+ Item</button><button class="btn" data-editlady="${esc(l.id)}">Edit</button>${x.items||pays.length?'':`<button class="btn ghost" data-dellady="${esc(l.id)}">Remove</button>`}</div>
-    <details data-lid="${esc(l.id)}" ${openLadies.has(l.id)?'open':''}><summary>Her items and payments</summary>
-    <h4>Items</h4>${its.length?`<div class="list">${its.map(i=>`<div class="li"><div class="grow">#${esc(i.tag)} ${esc(i.name)}<small>${i._left} in shop · ${i._sold} sold${num(i.returned)?' · '+esc(i.returned)+' returned':''}</small></div><div class="amt">${esc(money(i.price))}</div></div>`).join('')}</div>`:'<p class="muted">No items yet.</p>'}
-    <h4>Payments</h4>${pays.length?`<div class="list">${pays.map(p=>`<div class="li"><div class="grow">${esc(fmtDate(p.date))}<small>${esc(p.note||'Cash')}</small></div><div class="amt"><b>${esc(money(p.amount))}</b></div><button class="btn ghost" data-delpay="${esc(p.id)}">Undo</button></div>`).join('')}</div>`:'<p class="muted">No payments yet.</p>'}
-    </details></article>`}).join(''):`<div class="empty">${S.ladies.length?'No ladies match.':'No ladies yet. Tap “+ Add lady” to add the first one.'}</div>`;
+    return `<article class="lady"><div class="lh"><div><h3>${esc(l.name)}</h3>${l.phone?`<p class="muted">${esc(l.phone)}</p>`:''}</div><p class="muted">${T('{0} pieces in shop · {1} sold',x.inShop,x.soldPcs)}</p></div>
+    <div class="money"><div><span>${T('Earned')}</span><b>${esc(money(x.share))}</b></div><div><span>${T('Paid to her')}</span><b>${esc(money(x.paid))}</b></div><div class="due${x.owed>0?'':' zero'}"><span>${T('Owed now')}</span><b>${esc(money(x.owed))}</b></div></div>
+    <div class="acts"><button class="btn pri" data-pay="${esc(l.id)}" ${x.owed>0?'':'disabled'}>${T('Pay out')}</button><button class="btn" data-additem="${esc(l.id)}">${T('+ Item')}</button><button class="btn" data-editlady="${esc(l.id)}">${T('Edit')}</button>${x.items||pays.length?'':`<button class="btn ghost" data-dellady="${esc(l.id)}">${T('Remove')}</button>`}</div>
+    <details data-lid="${esc(l.id)}" ${openLadies.has(l.id)?'open':''}><summary>${T('Her items and payments')}</summary>
+    <h4>${T('Items')}</h4>${its.length?`<div class="list">${its.map(i=>`<div class="li"><div class="grow">#${esc(i.tag)} ${esc(i.name)}<small>${T('{0} in shop · {1} sold',i._left,i._sold)}${num(i.returned)?T(' · {0} returned',esc(i.returned)):''}</small></div><div class="amt">${esc(money(i.price))}</div></div>`).join('')}</div>`:`<p class="muted">${T('No items yet.')}</p>`}
+    <h4>${T('Payments')}</h4>${pays.length?`<div class="list">${pays.map(p=>`<div class="li"><div class="grow">${esc(fmtDate(p.date))}<small>${esc(p.note||T('Cash'))}</small></div><div class="amt"><b>${esc(money(p.amount))}</b></div><button class="btn ghost" data-delpay="${esc(p.id)}">${T('Undo')}</button></div>`).join('')}</div>`:`<p class="muted">${T('No payments yet.')}</p>`}
+    </details></article>`}).join(''):`<div class="empty">${T(S.ladies.length?'No ladies match.':'No ladies yet. Tap “+ Add lady” to add the first one.')}</div>`;
 }
 
 function fillSettings(){if(document.activeElement!==$('#stRate'))$('#stRate').value=S.settings.rate;if(document.activeElement!==$('#stCur'))$('#stCur').value=S.settings.currency||''}
-function hello(){const d=new Date(),hr=d.getHours();$('#hi').textContent=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';$('#today').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}
+function hello(){const d=new Date(),hr=d.getHours();$('#hi').textContent=T(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening');$('#today').textContent=d.toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long'})}
 function render(){hello();calc();renderStock();renderSell();renderLadies()}
 
 // On-device storage: everything lives in this browser's localStorage under one key.
@@ -232,7 +291,7 @@ const db={
     delete:async()=>mut(s=>{s[c]=s[c].filter(x=>x.id!==id)})}}
 };
 async function w(fn){
-  try{await fn();return true}catch(e){toast('Couldn’t save on this device. Storage may be full or blocked.');return false}
+  try{await fn();return true}catch(e){toast(T('Couldn’t save on this device. Storage may be full or blocked.'));return false}
 }
 
 let dlgOk=null;
@@ -242,19 +301,19 @@ $('#dlgForm').onsubmit=async e=>{e.preventDefault();const b=$('#dlgOk');b.disabl
 const confirmDlg=(t,msg,lbl,fn)=>openDlg(t,`<p>${msg}</p>`,lbl,fn);
 
 function itemDlg(it,lady){
-  if(!S.ladies.length){toast('Add a lady first');go('ladies');return}
+  if(!S.ladies.length){toast(T('Add a lady first'));go('ladies');return}
   const sel=it?it.ladyId:lady;
-  openDlg(it?'Edit item #'+it.tag:'New item',`<label>Lady<select id="fLady">${S.ladies.map(l=>`<option value="${esc(l.id)}" ${sel===l.id?'selected':''}>${esc(l.name)}</option>`).join('')}</select></label>
-  <label>Item<input id="fName" required value="${esc(it?.name)}" placeholder="e.g. Crochet keychain"></label>
-  <div class="row2"><label>Price each<input id="fPrice" type="number" min="0" step="0.01" inputmode="decimal" required value="${esc(it?.price)}"></label><label>Quantity brought in<input id="fQty" type="number" min="1" step="1" inputmode="numeric" required value="${esc(it?it.qty:1)}"></label></div>
-  ${it?`<label>Pieces taken back by her<input id="fRet" type="number" min="0" step="1" inputmode="numeric" value="${esc(it.returned||0)}"></label><p class="muted">${it._sold} sold so far.${it._sold?'':` <button type="button" class="btn ghost" data-delitem="${esc(it.id)}">Delete item</button>`}</p>`:'<p class="muted">The price already includes the shop cut.</p>'}`,it?'Save':'Add item',async()=>{
+  openDlg(it?T('Edit item #{0}',it.tag):T('New item'),`<label>${T('Lady')}<select id="fLady">${S.ladies.map(l=>`<option value="${esc(l.id)}" ${sel===l.id?'selected':''}>${esc(l.name)}</option>`).join('')}</select></label>
+  <label>${T('Item')}<input id="fName" required value="${esc(it?.name)}" placeholder="${T('e.g. Crochet keychain')}"></label>
+  <div class="row2"><label>${T('Price each')}<input id="fPrice" type="number" min="0" step="0.01" inputmode="decimal" required value="${esc(it?.price)}"></label><label>${T('Quantity brought in')}<input id="fQty" type="number" min="1" step="1" inputmode="numeric" required value="${esc(it?it.qty:1)}"></label></div>
+  ${it?`<label>${T('Pieces taken back by her')}<input id="fRet" type="number" min="0" step="1" inputmode="numeric" value="${esc(it.returned||0)}"></label><p class="muted">${T('{0} sold so far.',it._sold)}${it._sold?'':` <button type="button" class="btn ghost" data-delitem="${esc(it.id)}">${T('Delete item')}</button>`}</p>`:`<p class="muted">${T('The price already includes the shop cut.')}</p>`}`,T(it?'Save':'Add item'),async()=>{
     const d={ladyId:$('#fLady').value,name:$('#fName').value.trim(),price:r2(num($('#fPrice').value)),qty:Math.round(num($('#fQty').value))};
-    if(!d.name||d.qty<1){toast('Fill in the item and quantity');return false}
-    if(it){d.returned=Math.max(0,Math.round(num($('#fRet').value)));if(d.qty-it._sold-d.returned<0){toast('Quantity can’t be less than sold plus taken back');return false}
-      if(d.ladyId!==it.ladyId&&it._sold){toast('This item has sales, so its lady can’t change');return false}
+    if(!d.name||d.qty<1){toast(T('Fill in the item and quantity'));return false}
+    if(it){d.returned=Math.max(0,Math.round(num($('#fRet').value)));if(d.qty-it._sold-d.returned<0){toast(T('Quantity can’t be less than sold plus taken back'));return false}
+      if(d.ladyId!==it.ladyId&&it._sold){toast(T('This item has sales, so its lady can’t change'));return false}
       return w(()=>db.doc('items/'+it.id).update(d))}
     d.tag=S.items.reduce((m,x)=>Math.max(m,num(x.tag)),0)+1;d.returned=0;d.dateIn=today();d.created=Date.now();
-    const ok=await w(()=>db.collection('items').add(d));if(ok)toast('Added as tag #'+d.tag+'. Write it on the item.');return ok});
+    const ok=await w(()=>db.collection('items').add(d));if(ok)toast(T('Added as tag #{0}. Write it on the item.',d.tag));return ok});
 }
 
 function go(t){tab=t;for(const b of document.querySelectorAll('#tabs button'))b.classList.toggle('on',b.dataset.t===t);for(const s of ['stock','sell','ladies','settings'])$('#v-'+s).hidden=s!==t;try{localStorage.setItem('shopTab',t)}catch{}}
@@ -270,41 +329,41 @@ document.addEventListener('click',e=>{
   else if(D.sell){go('sell');$('#sItemQ').value='';selId=D.sell;renderSell();$('#sQty').value=1;preview();$('#sItem input:checked')?.scrollIntoView({block:'nearest'})}
   else if(D.edit){const it=S.items.find(i=>i.id===D.edit);if(it)itemDlg(it)}
   else if(D.additem)itemDlg(null,D.additem);
-  else if(D.delitem){const it=S.items.find(i=>i.id===D.delitem);if(it)confirmDlg('Delete item?',`Delete #${esc(it.tag)} ${esc(it.name)}? This can’t be undone.`,'Delete',()=>w(()=>db.doc('items/'+it.id).delete()))}
-  else if(D.undo){const s=S.sales.find(x=>x.id===D.undo);if(s)confirmDlg('Undo this sale?',`${esc(s.itemName)} × ${esc(s.qty)} for ${esc(money(s.total))} goes back into stock.`,'Undo sale',async()=>{const ok=await w(()=>db.doc('sales/'+s.id).delete());if(ok)toast('Sale undone');return ok})}
-  else if(D.pay){const l=S.ladies.find(x=>x.id===D.pay),x=L[D.pay];if(l)openDlg('Pay '+l.name,`<p class="muted">Owed now: <b>${esc(money(x.owed))}</b></p><div class="row2"><label>Amount paid<input id="pAmt" type="number" min="0.01" step="0.01" inputmode="decimal" required value="${esc(x.owed)}"></label><label>Date<input id="pDate" type="date" value="${today()}"></label></div><label>Note<input id="pNote" placeholder="e.g. Cash, collected in person"></label>`,'Record payment',async()=>{
-    const a=r2(num($('#pAmt').value));if(a<=0){toast('Enter an amount');return false}
-    const ok=await w(()=>db.collection('payouts').add({ladyId:l.id,ladyName:l.name,amount:a,date:$('#pDate').value||today(),note:$('#pNote').value.trim(),created:Date.now()}));if(ok)toast('Paid '+money(a)+' to '+l.name);return ok})}
-  else if(D.delpay){const p=S.payouts.find(x=>x.id===D.delpay);if(p)confirmDlg('Undo payment?',`Remove the payment of ${esc(money(p.amount))} on ${esc(fmtDate(p.date))}?`,'Remove',()=>w(()=>db.doc('payouts/'+p.id).delete()))}
-  else if(D.editlady){const l=S.ladies.find(x=>x.id===D.editlady);if(l)openDlg('Edit lady',`<label>Name<input id="eName" required value="${esc(l.name)}"></label><label>Phone<input id="ePhone" inputmode="tel" value="${esc(l.phone)}"></label>`,'Save',()=>{const n=$('#eName').value.trim();if(!n)return false;return w(()=>db.doc('ladies/'+l.id).update({name:n,phone:$('#ePhone').value.trim()}))})}
-  else if(D.dellady){const l=S.ladies.find(x=>x.id===D.dellady);if(l)confirmDlg('Remove lady?',`Remove ${esc(l.name)} from the list?`,'Remove',()=>w(()=>db.doc('ladies/'+l.id).delete()))}
+  else if(D.delitem){const it=S.items.find(i=>i.id===D.delitem);if(it)confirmDlg(T('Delete item?'),T('Delete #{0} {1}? This can’t be undone.',esc(it.tag),esc(it.name)),T('Delete'),()=>w(()=>db.doc('items/'+it.id).delete()))}
+  else if(D.undo){const s=S.sales.find(x=>x.id===D.undo);if(s)confirmDlg(T('Undo this sale?'),T('{0} × {1} for {2} goes back into stock.',esc(s.itemName),esc(s.qty),esc(money(s.total))),T('Undo sale'),async()=>{const ok=await w(()=>db.doc('sales/'+s.id).delete());if(ok)toast(T('Sale undone'));return ok})}
+  else if(D.pay){const l=S.ladies.find(x=>x.id===D.pay),x=L[D.pay];if(l)openDlg(T('Pay {0}',l.name),`<p class="muted">${T('Owed now:')} <b>${esc(money(x.owed))}</b></p><div class="row2"><label>${T('Amount paid')}<input id="pAmt" type="number" min="0.01" step="0.01" inputmode="decimal" required value="${esc(x.owed)}"></label><label>${T('Date')}<input id="pDate" type="date" value="${today()}"></label></div><label>${T('Note')}<input id="pNote" placeholder="${T('e.g. Cash, collected in person')}"></label>`,T('Record payment'),async()=>{
+    const a=r2(num($('#pAmt').value));if(a<=0){toast(T('Enter an amount'));return false}
+    const ok=await w(()=>db.collection('payouts').add({ladyId:l.id,ladyName:l.name,amount:a,date:$('#pDate').value||today(),note:$('#pNote').value.trim(),created:Date.now()}));if(ok)toast(T('Paid {0} to {1}',money(a),l.name));return ok})}
+  else if(D.delpay){const p=S.payouts.find(x=>x.id===D.delpay);if(p)confirmDlg(T('Undo payment?'),T('Remove the payment of {0} on {1}?',esc(money(p.amount)),esc(fmtDate(p.date))),T('Remove'),()=>w(()=>db.doc('payouts/'+p.id).delete()))}
+  else if(D.editlady){const l=S.ladies.find(x=>x.id===D.editlady);if(l)openDlg(T('Edit lady'),`<label>${T('Name')}<input id="eName" required value="${esc(l.name)}"></label><label>${T('Phone')}<input id="ePhone" inputmode="tel" value="${esc(l.phone)}"></label>`,T('Save'),()=>{const n=$('#eName').value.trim();if(!n)return false;return w(()=>db.doc('ladies/'+l.id).update({name:n,phone:$('#ePhone').value.trim()}))})}
+  else if(D.dellady){const l=S.ladies.find(x=>x.id===D.dellady);if(l)confirmDlg(T('Remove lady?'),T('Remove {0} from the list?',esc(l.name)),T('Remove'),()=>w(()=>db.doc('ladies/'+l.id).delete()))}
 });
 
 $('#sellForm').onsubmit=async e=>{e.preventDefault();
-  const it=S.items.find(x=>x.id===selId);if(!it){toast('Pick an item first');return}
-  const q=Math.round(num($('#sQty').value));if(q<1){toast('Quantity must be at least 1');return}if(q>it._left){toast('Only '+it._left+' left');return}
+  const it=S.items.find(x=>x.id===selId);if(!it){toast(T('Pick an item first'));return}
+  const q=Math.round(num($('#sQty').value));if(q<1){toast(T('Quantity must be at least 1'));return}if(q>it._left){toast(T('Only {0} left',it._left));return}
   const rate=num(S.settings.rate),total=r2(q*num(it.price)),cut=r2(total*rate/100);
   const ok=await w(()=>db.collection('sales').add({itemId:it.id,ladyId:it.ladyId,itemName:it.name,ladyName:it._lady,tag:it.tag,qty:q,price:num(it.price),total,rate,shopCut:cut,ladyShare:r2(total-cut),date:$('#sDate').value||today(),created:Date.now()}));
-  if(ok){toast('Sold: '+it.name+(q>1?' × '+q:''));$('#sQty').value=1}};
-$('#newLady').onclick=()=>openDlg('Add a lady','<label>Name<input id="eName" required></label><label>Phone (optional)<input id="ePhone" inputmode="tel"></label>','Add lady',async()=>{
+  if(ok){toast(T('Sold: {0}',it.name+(q>1?' × '+q:'')));$('#sQty').value=1}};
+$('#newLady').onclick=()=>openDlg(T('Add a lady'),`<label>${T('Name')}<input id="eName" required></label><label>${T('Phone (optional)')}<input id="ePhone" inputmode="tel"></label>`,T('Add lady'),async()=>{
   const n=$('#eName').value.trim();if(!n)return false;
-  if(S.ladies.some(l=>String(l.name).toLowerCase()===n.toLowerCase())){toast(n+' is already on the list');return false}
-  const ok=await w(()=>db.collection('ladies').add({name:n,phone:$('#ePhone').value.trim(),created:Date.now()}));if(ok)toast('Added '+n);return ok});
-$('#setForm').onsubmit=async e=>{e.preventDefault();const r=num($('#stRate').value);if(r<0||r>100){toast('Shop cut must be 0–100');return}
-  if(await w(()=>db.doc('settings/main').set({rate:r,currency:$('#stCur').value.trim()})))toast('Settings saved')};
+  if(S.ladies.some(l=>String(l.name).toLowerCase()===n.toLowerCase())){toast(T('{0} is already on the list',n));return false}
+  const ok=await w(()=>db.collection('ladies').add({name:n,phone:$('#ePhone').value.trim(),created:Date.now()}));if(ok)toast(T('Added {0}',n));return ok});
+$('#setForm').onsubmit=async e=>{e.preventDefault();const r=num($('#stRate').value);if(r<0||r>100){toast(T('Shop cut must be 0–100'));return}
+  if(await w(()=>db.doc('settings/main').set({rate:r,currency:$('#stCur').value.trim()})))toast(T('Settings saved'))};
 
 const CSV={
-  ladies:()=>[['Name','Phone','Pieces in shop','Pieces sold','Her earnings','Paid to her','Owed now'],...S.ladies.map(l=>{const x=L[l.id];return[l.name,l.phone,x.inShop,x.soldPcs,r2(x.share),r2(x.paid),x.owed]})],
-  items:()=>[['Tag','Item','Lady','Price each','Qty brought in','Sold','Returned','Left','Date in'],...[...S.items].sort((a,b)=>num(a.tag)-num(b.tag)).map(i=>[i.tag,i.name,i._lady,num(i.price),num(i.qty),i._sold,num(i.returned),i._left,i.dateIn])],
-  sales:()=>[['Date','Tag','Item','Lady','Qty','Price each','Total','Shop %','Shop cut','Lady share'],...[...S.sales].sort((a,b)=>num(a.created)-num(b.created)).map(s=>[s.date,s.tag,s.itemName,s.ladyName,num(s.qty),num(s.price),num(s.total),num(s.rate),num(s.shopCut),num(s.ladyShare)])],
-  payouts:()=>[['Date','Lady','Amount','Note'],...[...S.payouts].sort((a,b)=>num(a.created)-num(b.created)).map(p=>[p.date,p.ladyName,num(p.amount),p.note])]
+  ladies:()=>[['Name','Phone','Pieces in shop','Pieces sold','Her earnings','Paid to her','Owed now'].map(k=>T(k)),...S.ladies.map(l=>{const x=L[l.id];return[l.name,l.phone,x.inShop,x.soldPcs,r2(x.share),r2(x.paid),x.owed]})],
+  items:()=>[['Tag','Item','Lady','Price each','Qty brought in','Sold','Returned','Left','Date in'].map(k=>T(k)),...[...S.items].sort((a,b)=>num(a.tag)-num(b.tag)).map(i=>[i.tag,i.name,i._lady,num(i.price),num(i.qty),i._sold,num(i.returned),i._left,i.dateIn])],
+  sales:()=>[['Date','Tag','Item','Lady','Qty','Price each','Total','Shop %','Shop cut','Lady share'].map(k=>T(k)),...[...S.sales].sort((a,b)=>num(a.created)-num(b.created)).map(s=>[s.date,s.tag,s.itemName,s.ladyName,num(s.qty),num(s.price),num(s.total),num(s.rate),num(s.shopCut),num(s.ladyShare)])],
+  payouts:()=>[['Date','Lady','Amount','Note'].map(k=>T(k)),...[...S.payouts].sort((a,b)=>num(a.created)-num(b.created)).map(p=>[p.date,p.ladyName,num(p.amount),p.note])]
 };
 const cell=v=>{const s=String(v??'');return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
 function saveFile(name,text,type){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
 function showLastBackup(){let t='';try{t=localStorage.getItem('shopLedger.lastBackup')||''}catch{}
-  $('#lastBackup').textContent=t?'Last full backup: '+fmtDate(t):'No full backup made yet on this device.'}
+  $('#lastBackup').textContent=t?T('Last full backup: {0}',fmtDate(t)):T('No full backup made yet on this device.')}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button[data-csv]');if(!b)return;
   const k=b.dataset.csv;saveFile(`shop-${k}-${today()}.csv`,'﻿'+CSV[k]().map(r=>r.map(cell).join(',')).join('\r\n'),'text/csv')});
@@ -315,15 +374,16 @@ $('#restoreBtn').onclick=()=>$('#restoreFile').click();
 $('#restoreFile').onchange=async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
   let d;try{d=JSON.parse(await f.text()).data}catch{}
-  if(!d||!COLS.every(c=>Array.isArray(d[c]))){toast('That file isn’t a shop backup');return}
-  confirmDlg('Restore this backup?',`It has ${d.ladies.length} ladies, ${d.items.length} items, ${d.sales.length} sales and ${d.payouts.length} payouts. Everything currently on this device will be replaced.`,'Replace and restore',
-    ()=>w(()=>{commit({...blank(),...d});toast('Backup restored')}))};
+  if(!d||!COLS.every(c=>Array.isArray(d[c]))){toast(T('That file isn’t a shop backup'));return}
+  confirmDlg(T('Restore this backup?'),T('It has {0} ladies, {1} items, {2} sales and {3} payouts. Everything currently on this device will be replaced.',d.ladies.length,d.items.length,d.sales.length,d.payouts.length),T('Replace and restore'),
+    ()=>w(()=>{commit({...blank(),...d});toast(T('Backup restored'))}))};
 
 $('#sDate').value=today();
 try{const t=localStorage.getItem('shopTab');if(t)go(t)}catch{}
-load();render();fillSettings();showLastBackup();
+applyLang();load();render();fillSettings();showLastBackup();
+$('#langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('shopLedger.lang',lang)}catch{}applyLang();render();showLastBackup()};
 try{localStorage.setItem('shopLedger.test','1');localStorage.removeItem('shopLedger.test')}
-catch{status('This browser isn’t keeping data (private browsing?). Anything you enter will be lost.')}
+catch{status(T('This browser isn’t keeping data (private browsing?). Anything you enter will be lost.'))}
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }

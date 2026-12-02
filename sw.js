@@ -1,6 +1,6 @@
 // Keeps the app working offline. Shows the cached copy first, then refreshes it in the background.
 // Your shop data is NOT here: it lives in the browser's localStorage, which this file never touches.
-const CACHE = 'shop-ledger-v4';
+const CACHE = 'shop-ledger-v5';
 const SHELL = ['./', 'index.html', 'manifest.json', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
